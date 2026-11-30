@@ -1,9 +1,9 @@
-import './App.css'
+import './index.css'
 
 function ShoppingList(){
   return(
     <>
-    <h1 className='text-semibold text-center text-6xl'>Hello</h1>
+    <h1 className='font-joalheria mt-12 text-semibold text-white text-center text-5xl'>Shopping List</h1>
     </>
   )
 }
