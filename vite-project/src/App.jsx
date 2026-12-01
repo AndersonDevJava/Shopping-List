@@ -1,6 +1,7 @@
 import './index.css'
 import ButtonsFather from './component/buttons.jsx'
 import DivListFather from './component/divList.jsx'
+import InputFtaher from './component/inputs.jsx'
 
 function ShoppingList(){
 
@@ -29,13 +30,24 @@ function ShoppingList(){
 
 
       <form onSubmit={handleSubmit}>
+
         <div className='p-20 flex justify-around itens-center'>
-          <div>
-            <DivListFather cor="bg-blue-200"/>
+          {/**Modificação do primeiro bloco ESQUERDA*/}
+          <div className=''>
+            <DivListFather cor="bg-blue-200" gapFirstDiv="gap-2 grid">
+              <InputFtaher text="Product Name" placeholder="Insert the name product"/>
+              <InputFtaher text="Descript product" placeholder="Insert Product description" div="resize-none"/>
+
+              <ButtonsFather text="Submit" sizeText="text-xl" cor="ClickSbmt" weight="w-[20vw]" height="h-[6vh]"/>
+            </DivListFather>
           </div>
+
+          {/**Modificação do Segundo bloco DIREITA */}
           <div id="">
-            <DivListFather id="InteractionList" height={"h-fit"} cor="bg-blue-200"/>
+            <DivListFather id="InteractionList" height={"h-fit"} cor="bg-blue-200">
+            </DivListFather>
           </div>
+
         </div>
       </form>
 
