@@ -2,11 +2,19 @@ import './index.css'
 import ButtonsFather from './component/buttons.jsx'
 import DivListFather from './component/divList.jsx'
 import InputFtaher from './component/inputs.jsx'
+import { useState } from 'react'
+
 
 function ShoppingList(){
 
+  const [animateSubmit, setAnimateSubmit] = useState(false)
+
   function handleSubmit(event){
     event.preventDefault()
+  }
+
+  function bollRotate(){
+    setAnimateSubmit(true)
   }
 
   return(
@@ -38,7 +46,18 @@ function ShoppingList(){
               <InputFtaher text="Product Name" placeholder="Insert the name product"/>
               <InputFtaher text="Descript product" placeholder="Insert Product description" div="resize-none"/>
 
-              <ButtonsFather text="Submit" sizeText="text-xl" cor="ClickSbmt" weight="w-[20vw]" height="h-[6vh]"/>
+              <ButtonsFather
+              onClick={bollRotate} 
+              text="Submit" 
+              cor="submit"
+              sizeText="text-xl" 
+              weight="w-[20vw]" 
+              height="h-[6vh]"
+              >
+              {animateSubmit && (
+                <span className={` animate-spin h-4 w-4 border-2 rounded-full border-t-transparent `}></span>
+              )}
+              </ButtonsFather>
             </DivListFather>
           </div>
 
