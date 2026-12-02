@@ -2,7 +2,8 @@ function ButtonsFather({text, cor, weight, height, sizeText, onClick, children})
     const color = {
         Viewlist: "bg-green-100",
         EditList: "bg-yellow-200",
-        submit: "bg-orange-300"
+        submit: "bg-orange-300",
+        submitGray: "bg-gray-300"
     }
 
     return(

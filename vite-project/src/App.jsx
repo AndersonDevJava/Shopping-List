@@ -49,7 +49,7 @@ function ShoppingList(){
               <ButtonsFather
               onClick={bollRotate} 
               text="Submit" 
-              cor="submit"
+              cor={animateSubmit ? "submitGray" : "submit"}
               sizeText="text-xl" 
               weight="w-[20vw]" 
               height="h-[6vh]"
