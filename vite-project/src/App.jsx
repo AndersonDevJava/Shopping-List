@@ -3,18 +3,34 @@ import ButtonsFather from './component/buttons.jsx'
 import DivListFather from './component/divList.jsx'
 import InputFtaher from './component/inputs.jsx'
 import { useState } from 'react'
+import { validateDataInput } from './component/utils/validations.js'
 
 
 function ShoppingList(){
 
   const [animateSubmit, setAnimateSubmit] = useState(false)
+  const [nomeProduct, setnomeProduct] = useState("")
+  const [descriptProduct, setdescriptProduct] = useState("")
+  const [showMensage, setShowMensage] = useState(false)
+  const [colorMensage, setColorMensage] = useState("")
 
   function handleSubmit(event){
     event.preventDefault()
+    mensagem()
   }
 
   function bollRotate(){
     setAnimateSubmit(true)
+  }
+
+  function mensagem(){
+    setShowMensage(true)
+
+    const res = validateDataInput(nomeProduct, descriptProduct)
+
+    setColorMensage(
+      res ? "bg-green-200 border-2 border-green-200" : "bg-red-200 border-2 border-red-200"
+    )
   }
 
   return(
@@ -30,10 +46,15 @@ function ShoppingList(){
 
 
         {/**Campo de mensagem */}
-        <div className='bg-red-200 w-[20vw] h-[7vh] p-2 rounded-sm border-3 border-red-400 shadow-[5px_5px_8px_3px_rgba(0,0,0,0.5)] '>
+        <div 
+        id="exibirMensagem" 
+        className={`${showMensage ? "block" : "hidden"} ${colorMensage}
+        h-[7vh] p-2 rounded-sm shadow-[5px_5px_8px_3px_rgba(0,0,0,0.5)]`}
+        >
           <span className=''>Mensagem de Erro</span>
         </div>
       </div>
+
       <h1 className='font-joalheria mt-10 text-semibold text-white text-center text-5xl font-bold'>Shopping List</h1>
 
 
@@ -43,15 +64,15 @@ function ShoppingList(){
           {/**Modificação do primeiro bloco ESQUERDA*/}
           <div className=''>
             <DivListFather cor="bg-blue-200" gapFirstDiv="gap-2 grid">
-              <InputFtaher text="Product Name" placeholder="Insert the name product"/>
-              <InputFtaher text="Descript product" placeholder="Insert Product description" div="resize-none"/>
+              <InputFtaher onChange={(event) => setnomeProduct(event.target.value)} value={nomeProduct} text="Product Name" placeholder="Insert the name product"/>
+              <InputFtaher onChange={(event) => setdescriptProduct(event.target.value)} value={descriptProduct} text="Descript product" placeholder="Insert Product description" div="resize-none"/>
 
               <ButtonsFather
-              onClick={bollRotate} 
+              onClick={bollRotate}
               text="Submit" 
               cor={animateSubmit ? "submitGray" : "submit"}
               sizeText="text-xl" 
-              weight="w-[20vw]" 
+              weight="w-[20vw]"
               height="h-[6vh]"
               >
               {animateSubmit && (
