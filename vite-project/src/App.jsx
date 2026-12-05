@@ -16,14 +16,15 @@ function ShoppingList(){
 
   function handleSubmit(event){
     event.preventDefault()
-    mensagem()
   }
 
   function bollRotate(){
-    setAnimateSubmit(true)
+    return animateSubmit && (
+        <span className={` animate-spin h-4 w-4 border-2 rounded-full border-t-transparent `}></span>
+    )
   }
 
-  function mensagem(){
+  function handleValidation(){
     setShowMensage(true)
 
     const res = validateDataInput(nomeProduct, descriptProduct)
@@ -31,7 +32,14 @@ function ShoppingList(){
     setColorMensage(
       res ? "bg-green-200 border-2 border-green-200" : "bg-red-200 border-2 border-red-200"
     )
+
+    if(res){ 
+      setAnimateSubmit(true)
+      return bollRotate()
+  }else{
+    return "❗"
   }
+}
 
   return(
     <>
@@ -68,16 +76,15 @@ function ShoppingList(){
               <InputFtaher onChange={(event) => setdescriptProduct(event.target.value)} value={descriptProduct} text="Descript product" placeholder="Insert Product description" div="resize-none"/>
 
               <ButtonsFather
-              onClick={bollRotate}
+              onClick={handleValidation}
               text="Submit" 
               cor={animateSubmit ? "submitGray" : "submit"}
               sizeText="text-xl" 
               weight="w-[20vw]"
               height="h-[6vh]"
+              type="submit"
               >
-              {animateSubmit && (
-                <span className={` animate-spin h-4 w-4 border-2 rounded-full border-t-transparent `}></span>
-              )}
+              {bollRotate()}
               </ButtonsFather>
             </DivListFather>
           </div>
