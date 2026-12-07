@@ -41,6 +41,10 @@ function ShoppingList(){
   }
 }
 
+  setTimeout(() => {
+    setShowMensage(false)
+  }, 6000)
+
   return(
     <>
     <div className='overflow-hidden h-[100vh]'>
@@ -56,6 +60,7 @@ function ShoppingList(){
         {/**Campo de mensagem */}
         <div 
         id="exibirMensagem" 
+        setTimeout
         className={`${showMensage ? "block" : "hidden"} ${colorMensage}
         h-[7vh] p-2 rounded-sm shadow-[5px_5px_8px_3px_rgba(0,0,0,0.5)]`}
         >
